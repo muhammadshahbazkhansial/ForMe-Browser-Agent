@@ -36,7 +36,7 @@ const server=require('node:http').createServer(async(req,res)=>{
  let body=''
  for await(const chunk of req){body+=chunk;if(body.length>4000000)return reject()}
  if(req.headers['x-forme']!==sign(body))return reject()
- const {nonce,time,result,id}=JSON.parse(body)
+ const {nonce,time,result,id,hello}=JSON.parse(body)
  const now=Date.now()
  for(const [n,t] of seen)if(now-t>65000)seen.delete(n)
  if(!Number.isFinite(time)||Math.abs(now-time)>30000||seen.has(nonce))return reject()
@@ -50,6 +50,7 @@ const server=require('node:http').createServer(async(req,res)=>{
  res.end(data)
  }
  let timer
+ if(hello)return reply({ok:true})
  if(id){
  if(job?.uid===id&&result)finish(result)
  return reply({ok:true})

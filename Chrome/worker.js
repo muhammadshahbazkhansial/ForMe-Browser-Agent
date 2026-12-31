@@ -37,7 +37,7 @@ function review(job,details,origin){
  const timer=setTimeout(()=>done(false),Math.max(0,job.expires-Date.now()))
  pending={done,id:job.id,details,origin}
  badge('!')
- chrome.action.openPopup?.().catch(()=>{})
+ if(details.action!=='screenshot')chrome.action.openPopup?.().catch(()=>{})
  })
 }
 const eligible=t=>!t.incognito&&/^https?:/.test(t.url)&&!t.url.startsWith('http://127.0.0.1')&&(mode!=='new'||created.has(t.id))
@@ -74,7 +74,7 @@ async function run(job){
  if(['click','type','select'].includes(k))Object.assign(detail,await script(true),{text:a.text})
  if(k==='navigate')detail.destination=web(a.url).href
  if(k==='group')detail.name=a.text
- if(k==='screenshot')detail.warning='All visible content will be sent to Claude.'
+ if(k==='screenshot')detail.warning='First click the pinned ForMe icon on the focused tab. All visible content will be sent to Claude.'
  check(await review(job,detail,needs&&!granted?origin:null),'Denied or timed out')
  const current=await chrome.tabs.get(id)
  check(current.url===t.url&&!current.pendingUrl,'Tab changed')
@@ -109,7 +109,7 @@ async function connect(){
  while(running){
  const stamp=epoch
  try{
- const j=await exchange()
+ const j=await exchange(status==='Connected'?{}:{hello:true})
  if(!running||stamp!==epoch)continue
  status='Connected';badge('ON')
  if(!j.id)continue
