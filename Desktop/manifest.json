@@ -3,7 +3,7 @@
   "icon": "logo.png",
   "name": "forme-browser-agent",
   "display_name": "ForMe Browser Agent",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Built for Formify Academy and its students. Use Chrome tabs with local approval.",
   "author": {
     "name": "Muhammad Shahbaz Khan"

@@ -1,4 +1,4 @@
-importScripts("page.js");
+importScripts("page.js", "project.js", "jobs.js");
 const local = chrome.storage.local,
   session = chrome.storage.session;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -258,6 +258,22 @@ async function run(job) {
     demo ||
     (u.origin === "https://flow.google.com" &&
       u.pathname.startsWith("/project/"));
+  if (k.startsWith("flow_")) {
+    check(isFlow && !demo && !t.pendingUrl, "Open a Flow project first.");
+    return managedJob(a, job, t, origin, active);
+  }
+  let files = [];
+  if (k === "upload") {
+    const { staged } = await session.get("staged");
+    check(
+      staged &&
+        staged.tab === id &&
+        staged.url === t.url &&
+        Date.now() - staged.time < 900000,
+      "Choose images for this exact page in Flow studio first.",
+    );
+    files = staged.files;
+  }
   const script = async (preview, autoFlow = false) => {
     active();
     if (demo)
@@ -265,6 +281,7 @@ async function run(job) {
         practiceId: id,
         args: {
           ...a,
+          files: preview ? [] : files,
           mode,
           expected: practice,
           preview,
@@ -279,6 +296,7 @@ async function run(job) {
       args: [
         {
           ...a,
+          files: preview ? [] : files,
           mode,
           expected: t.url,
           preview,
@@ -299,6 +317,11 @@ async function run(job) {
     return { tab: id };
   }
   const needs = [
+    "key",
+    "upload",
+    "hover",
+    "drag",
+    "wait_for",
     "read",
     "scroll",
     "click",
@@ -309,11 +332,17 @@ async function run(job) {
   const granted =
     demo ||
     (needs && (await chrome.permissions.contains({ origins: [origin] })));
-  if (["read", "scroll"].includes(k) && granted && mode !== "ask")
+  if (["read", "scroll", "wait_for"].includes(k) && granted && mode !== "ask")
     return script(false);
   let detail = { action: k, tab: id, site: u.origin, title: t.title };
-  if (["click", "type", "select"].includes(k))
-    Object.assign(detail, await script(true), { text: a.text });
+  if (
+    ["click", "type", "select", "key", "upload", "hover", "drag"].includes(k)
+  ) {
+    const preview = await script(true);
+    if (preview.error) return preview;
+    Object.assign(detail, preview, { text: a.text });
+    if (files.length) detail.images = files.map((f) => f.name);
+  }
   if (
     isFlow &&
     granted &&
@@ -354,6 +383,15 @@ async function run(job) {
     case "click":
     case "type":
     case "select":
+    case "upload": {
+      const result = await script(false);
+      if (!result.error) await session.remove("staged");
+      return result;
+    }
+    case "key":
+    case "drag":
+    case "hover":
+    case "wait_for":
     case "scroll":
       return script(false);
     case "screenshot": {
@@ -494,6 +532,7 @@ chrome.runtime.onMessage.addListener((m, s, respond) => {
       badge("");
       auto = false;
       await local.set({ auto });
+      jobState = "";
       await session.clear();
     }
     if (pending && m.id === pending.id) pending.done(m.allow === true);
@@ -505,6 +544,7 @@ chrome.runtime.onMessage.addListener((m, s, respond) => {
       status,
       mode,
       history,
+      jobState,
       review: pending && {
         id: pending.id,
         details: pending.details,

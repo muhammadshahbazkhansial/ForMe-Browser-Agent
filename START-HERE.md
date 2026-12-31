@@ -1,4 +1,4 @@
-[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip)
+[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.2.0/ForMe-Browser-Agent.zip)
 
 <p align="center">
   <a href="START-HERE.md#setup"><img width="188" src="guide/ur.svg" alt="Roman Urdu guide"></a>
@@ -49,12 +49,23 @@ ForMe icon kholein. **Existing first** rehne dein. **Start session** dabayein. C
 
 ![Pehla prompt](guide/5.svg)
 
-### Google Flow auto-send
+### Flow studio · 0.2.0
 
-- Chrome folder ki files update karke ForMe reload karein. Desktop connector dobara install karna zaroori nahi.
-- Session start karein. **Existing first → Automation settings → Auto-send Google Flow prompts** ON karein.
-- **Open practice tab** dabayein. Claude ko bolein “ForMe Practice mein pink lotus prompt likho aur Start generation ek baar dabao.” **Queued locally** ka matlab sirf local test pass hua. Practice tab band kar dein.
-- Asli Flow project mein model, output count aur credits check karein. Auto-send ON ho to ForMe apna abhi likha hua prompt bina doosri approval ke bhej sakta hai. Is se credits lag sakte hain. Claude ki permission alag hai. Live generation verify nahi hui.
+**Upgrade mein dono parts zaroor update karein.** Pehle session stop karein. Chrome folder ki files usi jagah replace karke extension reload karein. Claude Desktop mein nayi MCPB install karein. Sirf ek ForMe connector enable rakhein. Agar key maange to dobara pair karein. Nayi chat shuru karein.
+
+1. Flow ka sahi project kholein. **Existing first** select karein.
+2. Bina baar baar approval ke prompt bhejne ke liye **Automation settings → Auto-send Google Flow prompts** ON karein. Is se Flow credits lag sakte hain.
+3. Download ke liye ek baar **Flow studio → Enable verified downloads** karein. Chrome ki permission browser ke downloads par lagu hoti hai.
+4. Agar reference chahiye to isi project ki tab par **Flow studio** mein 1–3 images select karein. PNG, JPEG ya WebP ka total 5 MB tak ho. Selection 15 minute ke liye valid hai. Claude chat mein attach ki hui file khud se yahan nahi aati. Image draft banate waqt upload ho sakti hai.
+5. Model, video ya image, ratio aur output count Claude ko batayein. Automatic download ke liye ek output rakhein. Project khula rehne dein.
+
+**Example** — sirf tab use karein jab credits lagana manzoor ho.
+
+> ForMe se mera khula Flow project use karo. Meri select ki hui ek reference image se sunrise ki video ka poora prompt likho. Video mode, 16:9 aur ek output rakho. Poora prompt aur reference check karke ek baar generate karo. Nateeja match ho to video download karo. Koi setting na mile to ruk jao.
+
+**Practice** — Open practice tab mein typing aur click ka local demo karein. Is tab ko band karne ke baad hi asli sites use hongi.
+
+**Zaroori baat** — Test page par video download check hua hai. Asli Flow par generation aur download verify nahi hue. Model, reference, prompt ya result ka match na mile to pehle project dekhein. Dobara Generate karne se pehle purani request check karein. Claude ki apni tool permission aur usage limits alag hain.
 
 **Same tab check karein**
 
@@ -114,6 +125,6 @@ Tab titles, page ka text aur screenshots Claude ki chat mein ja sakte hain. Oran
 <p align="center">
   <img width="48" src="Chrome/icon128.png" alt="Formify Academy"><br>
   <strong>Formify Academy</strong><br>
-  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.2.0/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
   <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases">All releases</a>
 </p>

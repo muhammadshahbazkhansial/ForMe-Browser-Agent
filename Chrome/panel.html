@@ -58,6 +58,26 @@
         <pre id="sites"></pre>
         <button id="forget" class="light">Clear trusted sites</button>
       </details>
+      <details>
+        <summary>Flow studio</summary>
+        <p>
+          Choose up to 3 images for this exact HTTPS page. ForMe will only
+          upload them when asked. Maximum 5 MB total.
+        </p>
+        <input
+          type="file"
+          id="refs"
+          multiple
+          accept="image/png,image/jpeg,image/webp"
+        />
+        <pre id="loaded"></pre>
+        <button id="clearRefs" class="light">Clear references</button>
+        <p>
+          To save a requested result and verify completion, allow Chrome
+          download access once. This permission covers browser downloads.
+        </p>
+        <button id="downloads" class="light">Enable verified downloads</button>
+      </details>
       <details open id="setup">
         <summary>Connect Claude Desktop</summary>
         <p>
@@ -70,6 +90,7 @@
         <summary>Recent actions</summary>
         <pre id="log"></pre>
       </details>
+      <pre id="jobState"></pre>
       <div id="error"></div>
       <button class="light" id="practice">
         Open practice tab · no credits

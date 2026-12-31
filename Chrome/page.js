@@ -1,12 +1,20 @@
 async function page(a) {
   if (location.href !== a.expected) throw Error("Page changed. Read again.");
+  if (a.action === "wait_for") {
+    if (!a.text) return { error: "Specify the expected text." };
+    for (let i = 0; i < 30; i++) {
+      if (document.body.innerText.includes(a.text)) return { found: true };
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    return { found: false };
+  }
   if (a.action === "scroll") {
     scrollBy(0, Math.max(-5000, Math.min(5000, a.amount ?? 650)));
     return { y: scrollY };
   }
   const nodes = [
     ...document.querySelectorAll(
-      "button,a[href],textarea,input,select,[role=button],[contenteditable=true],[tabindex],[role=tab],[role=option]",
+      "button,a[href],textarea,input,select,[role=button],[contenteditable=true],[tabindex],[role=tab],[role=option],[role=menuitem],[role=radio],[draggable=true],[role=checkbox],[role=combobox]",
     ),
   ];
   const visible = (e) =>
@@ -61,23 +69,38 @@ async function page(a) {
           ...nodes.filter((n) => !promptField(n) && !startButton(n)),
         ]
       : nodes;
-    const items = ordered
-      .filter((e) => visible(e) && !sensitive(e))
-      .slice(0, 220);
+    const available = ordered.filter((e) => visible(e) && !sensitive(e));
+    const startControl = Math.max(0, a.controlOffset || 0);
+    const items = available.slice(startControl, startControl + 200);
     globalThis.__forme = items.map((e) => ({
       e,
       label: label(e),
       href: e.href,
     }));
     return {
+      ...(a.isFlow && location.origin === "https://flow.google.com"
+        ? {
+            workflow:
+              "Use flow_prepare to draft and verify, flow_submit to generate once, then flow_status. Requires Desktop 0.2.0.",
+          }
+        : {}),
       title: document.title,
       length: text.length,
       text: text.slice(start, start + 5500),
+      controlCount: available.length,
+      controlOffset: startControl,
       controls: items.map((e, ref) => ({
         ref,
+        selected:
+          e.matches(
+            "[aria-selected=true],[aria-pressed=true],[aria-checked=true],:checked",
+          ) || undefined,
+        expanded: e.getAttribute("aria-expanded") || undefined,
         kind: e.type || e.role || e.localName,
         label: promptField(e)
-          ? "Flow prompt — type here, then read again and click Start generation"
+          ? location.origin === "https://flow.google.com"
+            ? "Flow prompt — use flow_prepare"
+            : "Practice prompt"
           : label(e),
         disabled: e.disabled || e.getAttribute("aria-disabled") === "true",
         options: e.options
@@ -97,8 +120,108 @@ async function page(a) {
     e.href !== item.href
   )
     throw Error("Unavailable or changed control. Read again.");
+  if (["hover", "key", "drag", "upload"].includes(a.action)) {
+    const target = globalThis.__forme?.[a.target];
+    if (
+      a.action === "drag" &&
+      (!target?.e?.isConnected ||
+        !visible(target.e) ||
+        sensitive(target.e) ||
+        target.label !== label(target.e))
+    )
+      return { error: "Invalid drag destination." };
+    if (
+      a.isFlow &&
+      (startButton(e) ||
+        a.action === "key" ||
+        a.action === "upload" ||
+        a.action === "drag")
+    )
+      return { error: "Use the Flow workflow to prepare and submit." };
+    if (a.preview)
+      return {
+        control: item.label,
+        kind: e.localName,
+        destination: target?.label,
+      };
+    e.scrollIntoView({ block: "center" });
+    if (a.action === "hover") {
+      for (const event of ["mouseover", "mouseenter", "mousemove"])
+        e.dispatchEvent(
+          new MouseEvent(event, {
+            bubbles: event !== "mouseenter",
+            view: window,
+          }),
+        );
+    } else if (a.action === "key") {
+      if (
+        ![
+          "Enter",
+          "Escape",
+          "ArrowDown",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowRight",
+        ].includes(a.text)
+      )
+        return { error: "Unsupported key" };
+      e.focus();
+      for (const type of ["keydown", "keyup"])
+        e.dispatchEvent(
+          new KeyboardEvent(type, {
+            key: a.text,
+            code: a.text,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+    } else if (a.action === "drag") {
+      const dt = new DataTransfer();
+      for (const type of [
+        "dragstart",
+        "dragenter",
+        "dragover",
+        "drop",
+        "dragend",
+      ]) {
+        const dest = ["dragstart", "dragend"].includes(type) ? e : target.e;
+        dest.dispatchEvent(
+          new DragEvent(type, {
+            dataTransfer: dt,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      }
+    } else {
+      if (
+        e.type !== "file" ||
+        !a.files.length ||
+        (!e.multiple && a.files.length > 1)
+      )
+        return { error: "Choose a compatible file input." };
+      const dt = new DataTransfer();
+      for (const f of a.files)
+        dt.items.add(
+          new File(
+            [Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0))],
+            f.name,
+            { type: f.type },
+          ),
+        );
+      e.files = dt.files;
+      e.dispatchEvent(new Event("input", { bubbles: true }));
+      e.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return { attempted: a.action, next: "Read the page to verify the result." };
+  }
   const typing = a.action === "type" && promptField(e);
   const sending = a.action === "click" && startButton(e);
+  if (sending && location.origin === "https://flow.google.com")
+    return {
+      error:
+        "Use flow_prepare, flow_submit and flow_status with the v0.2.0 Desktop connector. No generic generation clicks.",
+    };
   const focusing = a.action === "click" && promptField(e);
   if (a.preview)
     return {

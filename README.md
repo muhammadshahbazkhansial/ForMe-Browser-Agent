@@ -1,4 +1,4 @@
-[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip)
+[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.2.0/ForMe-Browser-Agent.zip)
 
 <p align="center">
   <a href="START-HERE.md#setup"><img width="188" src="guide/ur.svg" alt="Roman Urdu guide"></a>
@@ -52,14 +52,27 @@ Choose **Existing first** in Chrome and press **Start session**. When you see **
 
 ![Try your first prompt](guide/1.svg)
 
-### Google Flow auto-send · optional
+### Flow studio · Windows preview
 
-- Replace the files in your existing Chrome folder, reload ForMe in Chrome and start a session. Keep Desktop connector 0.1.1.
-- Choose **Existing first → Automation settings → Auto-send Google Flow prompts**. Allow the site if Chrome asks. This persists until switched off. Claude may still ask for tool access.
-- Click **Open practice tab**. Ask Claude to type a prompt in ForMe Practice and click Start generation once. Check for **Queued locally**. Close the practice tab to restore normal access.
-- On flow.google.com check the model, output count and credit cost. Ask Claude to use ForMe to type, read again and click Start generation once. Auto-send requires the same fresh draft within two minutes. Real submissions may consume credits. Verify the result before retrying.
+**Update both components to 0.2.0.** Stop ForMe, replace your Chrome folder in place and click Reload on chrome://extensions. Install the included MCPB through Claude Desktop, enable just one ForMe connector, pair if prompted and start a new chat. Older connectors lack the new Flow commands.
 
-Local practice passed on one Claude Free account. Live generation remains unverified.
+1. Open the intended project at flow.google.com. Choose **Existing first**. To delegate prompt submission on this domain, enable **Automation settings → Auto-send Google Flow prompts** once. This persists until turned off and lets Claude use your Flow credits. Keep it off for manual review.
+2. To request automatic saving, choose **Flow studio → Enable verified downloads**. This optional Chrome permission gives access to browser downloads. The code tracks the requested result by URL or download ID. Revoke the permission from Chrome when no longer needed.
+3. For reference images, open **Flow studio** on the target project and pick up to three PNG, JPEG or WebP files totaling at most 5 MB. They stay in Chrome session storage until preparation succeeds, you clear them or stop the session. Selection is valid for 15 minutes in that exact tab and URL. The extension transfers the files to the page when preparing. They can be uploaded before the final Generate step. Files attached in Claude chat are not automatically shared with this connector.
+4. Tell Claude what to make, whether to submit or just prepare, which model and settings you want and whether to save the result. Keep the project open. For automatic saving choose one output.
+
+**Example for a live project** · This can use credits.
+
+> Use ForMe in my open Flow project. Use the one image I selected as an ingredient. Write a complete prompt for a slow sunrise over the lake. Choose video, 16:9 and one output. Verify the full prompt and reference, submit once, check the result and download the matching video. If a setting is unavailable, stop and explain.
+
+**How it works**
+
+- The browser tool calls flow_prepare to set the visible mode, check requested controls and compare the editor text with the full draft. It checks for visible attachment previews. It cannot guarantee the model understood the instructions or that the server accepted every asset.
+- Claude compares the returned text with the request. Only flow_submit can use the recognized generation button. It requires the original draft token, full text and unchanged project, settings and references within five minutes. A click means submission was attempted.
+- flow_status looks for one new loaded image or playable video with matching prompt metadata. With auto-send enabled, the extension also checks in the background for up to ten minutes while the session stays active. It can save supported direct Google media links and downloadable blob files. A verified download requires Chrome to report a completed file, nonzero bytes and the expected MIME category. Check Chrome Downloads if a save dialog appears.
+- If the UI uses different labels, hides the prompt metadata, streams video without a downloadable link or shows multiple matches, automation can stop. Verify the project before retrying. Do not resubmit an uncertain job. Stop cannot undo a request already dispatched.
+
+**Testing** · The previous version ran a Claude Free local practice task. Version 0.2.0 was tested with simulated Flow controls and a sample WebM in isolated Chromium. No real Flow generation, credit consumption or live download was tested. The practice page exercises basic typing and clicking only. Close it before normal browser use.
 
 **Check that ForMe reuses your tab**
 
@@ -107,7 +120,7 @@ Matching uses the same origin and requested path or a child path, with query and
 - Look for **!** on the pinned icon. Review the destination, text and action within 44 seconds. First use may require a Chrome host grant. Click the pinned icon on the focused target for screenshots. Avoid screenshots of private data.
 - Optional **Automation settings** can reconnect on browser startup or trust the active HTTPS site for typing, selection and a short list of simple controls such as Preview or Zoom in. Stop turns reconnect off. Trust persists until cleared. Other clicks require review. Labels can be misleading and forms can autosave, spend credits or submit on input. Avoid trusting sensitive sites.
 - Chrome grants persist separately. Remove them in Chrome extension details under Site access. A granted site may be read again in Existing first and New tabs only. Use **Ask every time** for tighter control. Stop blocks future commands and cannot undo actions already sent.
-- Select local files manually. Ordinary download buttons may work with approval. Browser settings pages, cross-origin frames, shadow DOM, canvas-only editors, specialized keyboard controls, passwords and CAPTCHA are outside the supported workflow. Private browsing is excluded.
+- Select local reference files manually in Flow studio. The upload command supports visible compatible file inputs on HTTPS pages with review. Hover, keyboard and drag events may be ignored by sites requiring native input. Ordinary download buttons may work with approval. Browser settings pages, cross-origin frames, shadow DOM, canvas-only editors, specialized keyboard controls, passwords and CAPTCHA are outside the supported workflow. Private browsing is excluded.
 
 </details>
 
@@ -173,6 +186,6 @@ For isolated Chromium tests, install Playwright locally and run `npx playwright 
 <p align="center">
   <img width="48" src="Chrome/icon128.png" alt="Formify Academy"><br>
   <strong>Formify Academy</strong><br>
-  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.2.0/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
   <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases">All releases</a>
 </p>
