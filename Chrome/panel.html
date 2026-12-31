@@ -1,16 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ForMe Browser Agent</title><link rel="stylesheet" href="panel.css"></head>
-<body>
-<header><b>F<span>↗</span></b><div>ForMe <strong>Browser Agent</strong><small>FORME BY ACADEMY</small></div></header>
-<main>
-<div id="state">Loading…</div>
-<section id="review" hidden><h2>Review request</h2><pre id="details"></pre><div class="row"><button id="deny" class="light">Deny</button><button id="allow">Approve</button></div></section>
-<label for="mode">Tab access</label>
-<select id="mode"><option value="ask">Ask every time</option><option value="existing">Existing tabs only</option><option value="new">New tabs only</option></select>
-<p id="hint"></p>
-<button id="toggle" disabled>Start</button>
-<details open id="setup"><summary>Connect Claude Desktop</summary>
-<p>Paste your private key only in ForMe’s Desktop extension settings. Never share it in chat or on video.</p>
-<button id="copy" class="light">Copy pairing key</button></details>
-<details><summary>Recent actions</summary><pre id="log"></pre></details>
-<div id="error"></div>
-</main><script src="panel.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ForMe Browser Agent</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icon128.png" width="52" height="52" alt="" />
+      <div>
+        ForMe <strong>Browser Agent</strong><small>FORMIFY ACADEMY</small>
+      </div>
+    </header>
+    <main>
+      <div id="state">Loading…</div>
+      <section id="review" hidden>
+        <h2>Review request</h2>
+        <pre id="details"></pre>
+        <div class="row">
+          <button id="deny" class="light">Deny</button
+          ><button id="allow">Approve</button>
+        </div>
+      </section>
+      <label for="mode">Tab access</label>
+      <select id="mode">
+        <option value="smart">Existing first · open if missing</option>
+        <option value="ask">Ask every time</option>
+        <option value="new">New tabs only</option>
+      </select>
+      <p id="hint"></p>
+      <button id="toggle" disabled>Start</button>
+      <details>
+        <summary>Automation settings</summary>
+        <label class="check"
+          ><input type="checkbox" id="auto" />Reconnect when Chrome
+          starts</label
+        >
+        <p>
+          Stop session turns reconnect off. On trusted sites, allow routine
+          typing, selection and simple navigation without repeated prompts. Text
+          can be saved by the website automatically.
+        </p>
+        <button id="trust" class="light">Trust current site</button>
+        <pre id="sites"></pre>
+        <button id="forget" class="light">Clear trusted sites</button>
+      </details>
+      <details open id="setup">
+        <summary>Connect Claude Desktop</summary>
+        <p>
+          Paste your private key only in ForMe’s Desktop extension settings.
+          Never share it in chat or on video.
+        </p>
+        <button id="copy" class="light">Copy pairing key</button>
+      </details>
+      <details>
+        <summary>Recent actions</summary>
+        <pre id="log"></pre>
+      </details>
+      <div id="error"></div>
+    </main>
+    <script src="panel.js"></script>
+  </body>
+</html>
