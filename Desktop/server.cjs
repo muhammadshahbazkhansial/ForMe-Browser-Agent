@@ -166,7 +166,7 @@ require("node:readline")
             ? p.protocolVersion
             : "2025-11-25",
           capabilities: { tools: {} },
-          serverInfo: { name: "forme", version: "0.1.0" },
+          serverInfo: { name: "forme", version: "0.1.1" },
         });
       case "ping":
         return ok({});

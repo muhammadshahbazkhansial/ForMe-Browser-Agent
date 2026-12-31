@@ -111,7 +111,7 @@ async function main() {
   const other = await act("open", { url: url + "/other" }, "allow");
   assert.equal(other.reused, false);
   assert.equal((await act("open", { url: url + "/other" })).tab, other.tab);
-  await act("close", { tab: other.tab }, "allow");
+  assert.ok((await act("close", { tab: other.tab }, "allow")).ok);
 
   await ctx.route("https://labs.google/**", (r) =>
     r.fulfill({
@@ -133,9 +133,16 @@ async function main() {
   await delay(700);
   const fresh = await act("open", { url: flow });
   assert.equal(fresh.reused, false);
-  await delay(2200);
+  for(let i=0;i<40;i++){
+    await delay(350)
+    const settled=await sw.evaluate(async id=>{
+      const t=await chrome.tabs.get(id)
+      return !t.pendingUrl && t.status==='complete'
+    },fresh.tab)
+    if(settled)break
+  }
   assert.equal((await act("open", { url: flow })).tab, fresh.tab);
-  await act("close", { tab: fresh.tab }, "allow");
+  assert.ok((await act("close", { tab: fresh.tab }, "allow")).ok);
   if (process.env.STOCK) {
     const denied = await act("read", { tab: id }, "deny");
     assert.ok(denied.error);
@@ -167,7 +174,7 @@ async function main() {
   assert.ok(opened.tab);
   await delay(400);
   assert.equal((await act("list")).tabs.length, 1);
-  await act("close", { tab: opened.tab }, "allow");
+  assert.ok((await act("close", { tab: opened.tab }, "allow")).ok);
   await panel.click("#toggle");
   console.log("PASS");
 }

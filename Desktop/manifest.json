@@ -3,10 +3,10 @@
   "icon": "logo.png",
   "name": "forme-browser-agent",
   "display_name": "ForMe Browser Agent",
-  "version": "0.1.0",
-  "description": "Use Chrome tabs with local approval. Open the ForMe panel in Chrome before calling browser.",
+  "version": "0.1.1",
+  "description": "Built for Formify Academy and its students. Use Chrome tabs with local approval.",
   "author": {
-    "name": "Formify Academy"
+    "name": "Muhammad Shahbaz Khan"
   },
   "server": {
     "type": "node",

@@ -1,5 +1,8 @@
 # ForMe Browser Agent • Roman Urdu
 
+**Created by Muhammad Shahbaz Khan**  
+Built for Formify Academy and its students.
+
 **Windows | Claude Desktop | Google Chrome**
 
 1. ZIP file par right click karein aur **Extract All** karein. Folder ko permanent jagah rakhein.

@@ -2,6 +2,9 @@
 
 # ForMe Browser Agent
 
+**Created by Muhammad Shahbaz Khan**  
+Built for Formify Academy and its students.
+
 **Formify Academy · Windows preview · Claude Desktop + Chrome**
 
 [Download the viewer ZIP](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/latest/download/ForMe-Browser-Agent.zip) · [Roman Urdu & recording guide](START-HERE.md) · [Releases](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases)
