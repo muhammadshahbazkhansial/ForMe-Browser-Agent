@@ -1,13 +1,16 @@
-<img src="Chrome/icon128.png" width="76" alt="Formify Academy">
+[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip)
 
-# ForMe Browser Agent
+<p align="center">
+  <strong>Created by Muhammad Shahbaz Khan</strong><br>
+  Built for Formify Academy and its students.
+</p>
 
-**Created by Muhammad Shahbaz Khan**  
-Built for Formify Academy and its students.
-
-**Formify Academy · Windows preview · Claude Desktop + Chrome**
-
-[Download the viewer ZIP](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/latest/download/ForMe-Browser-Agent.zip) · [Roman Urdu & recording guide](START-HERE.md) · [Releases](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases)
+<p align="center">
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip"><strong>Download ZIP</strong></a> ·
+  <a href="START-HERE.md">Roman Urdu guide</a> ·
+  <a href="#one-time-setup">English setup</a> ·
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases">Releases</a>
+</p>
 
 Use the Chrome profile you already have open. Ask Claude Desktop to find an existing tab, open a missing site, inspect visible text and controls, or help fill a form. The two extensions communicate locally. No paid API key, remote relay, subscription to this project or separately installed Node runtime is required for the viewer package.
 
