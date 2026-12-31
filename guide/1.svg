@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="88" viewBox="0 0 880 88" role="img" aria-label="Try your first prompt">
+ <defs><linearGradient id="b"><stop stop-color="#082151"/><stop offset="1" stop-color="#114988"/></linearGradient></defs>
+ <rect width="880" height="88" rx="16" fill="url(#b)"/>
+ <rect x="19" y="17" width="54" height="54" fill="#ffcb19" rx="14"/>
+ <path d="M4 5h24v18H13l-7 5v-5H4z M10 12l4 3-4 3M17 18h5" transform="translate(30 28)" fill="none" stroke="#041e4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="95" y="56" font-family="Segoe UI,Arial,sans-serif" font-size="35" font-weight="700" fill="white">Try your first prompt</text>
+ <path d="M670 88l65-88h19l-65 88zM701 88l65-88h8l-65 88z" fill="#2160a3"/>
+ <text x="842" y="58" text-anchor="end" font-family="Arial,sans-serif" font-weight="bold" font-size="40" fill="#ffcf32">02</text>
+</svg>

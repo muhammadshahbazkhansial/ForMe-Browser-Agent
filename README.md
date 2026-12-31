@@ -1,43 +1,98 @@
 [![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip)
 
 <p align="center">
-  <strong>Created by Muhammad Shahbaz Khan</strong><br>
-  Built for Formify Academy and its students.
+  <a href="START-HERE.md#setup"><img width="188" src="guide/ur.svg" alt="Roman Urdu guide"></a>
+  <a href="README.md#one-time-setup"><img width="188" src="guide/en.svg" alt="English setup"></a>
+  <a href="README.md#troubleshooting"><img width="188" src="guide/help.svg" alt="Get help"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip"><strong>Download ZIP</strong></a> ·
-  <a href="START-HERE.md">Roman Urdu guide</a> ·
-  <a href="#one-time-setup">English setup</a> ·
-  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases">Releases</a>
+  Created by <strong>Muhammad Shahbaz Khan</strong><br>
+  Built for Formify Academy and its students.
 </p>
 
-Use the Chrome profile you already have open. Ask Claude Desktop to find an existing tab, open a missing site, inspect visible text and controls, or help fill a form. The two extensions communicate locally. No paid API key, remote relay, subscription to this project or separately installed Node runtime is required for the viewer package.
+> [!NOTE]
+> **Windows preview** · Use Chrome with Claude Desktop and local MCP tools enabled. No paid API key, hosting or separate Node installation is needed. Web chat is unsupported. Free account compatibility and live video generation are unverified. Claude limits and site credits still apply.
 
-**Scope.** Independent community preview. Requires a Claude Desktop account with local MCP tools enabled. Free plan availability on your account and live generation in third-party editors are unverified. Claude usage limits and site credits still apply. This local connector works in Desktop chats only. It does not connect claude.ai web chat or unlock Anthropic's paid browser product.
+<a name="one-time-setup"></a>
 
-<img src="preview.png" width="320" alt="ForMe extension showing Existing first and the pairing controls">
+![One-time setup](guide/0.svg)
 
-## One-time setup
+### 1. Add ForMe to Chrome
 
-1. Download the viewer ZIP above. Extract it to a location you will keep.
-2. Open `chrome://extensions` in your usual profile. Turn on **Developer mode**, choose **Load unpacked**, then select the **Chrome** folder containing manifest.json. Pin ForMe from the puzzle menu.
-3. Open ForMe and click **Copy pairing key**. Keep this private, including during recording.
-4. In Claude Desktop open **Settings → Desktop app → Extensions → Manage → Advanced settings → Install Extension**. Choose **ForMe-Browser-Agent.mcpb**, review the local extension, paste the key into its pairing field and enable it. [Claude's installation guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
-5. In the Chrome panel choose **Start session**. Wait for **Connected**. In a new Desktop chat check that the ForMe browser tool is enabled. Approve tool use when prompted.
-6. Try “Use ForMe to open https://example.com twice. Tell me whether you reused the same tab.” Then try “Open Google Flow using ForMe. Read the visible controls and stop before generating.”
+- Click the yellow **Download viewer ZIP** button and choose **Extract All**. Keep the extracted folder in place.
+- In your usual Chrome profile, open `chrome://extensions`.
+- Turn on **Developer mode** → **Load unpacked** → select the **Chrome** folder.
+- Pin ForMe from the puzzle menu. Open it and click **Copy pairing key**.
 
-## Tab modes
+> [!WARNING]
+> Keep the key private. Pause recording before pasting it. Never put it in chat.
 
-| Mode | What happens |
+### 2. Connect Claude Desktop
+
+Open **Settings → Desktop app → Extensions → Manage**.
+
+1. Choose **Advanced settings → Install Extension**.
+2. Select `ForMe-Browser-Agent.mcpb` and review the permissions.
+3. Paste the key into the pairing field and enable the extension.
+
+### 3. Start your session
+
+Choose **Existing first** in Chrome and press **Start session**. When you see **Connected**, open a new Claude Desktop chat and enable the ForMe browser tool.
+
+<details>
+<summary><strong>See the Chrome panel</strong></summary>
+
+<p align="center"><img width="320" src="preview.png" alt="Chrome panel with Start session and Copy pairing key"></p>
+
+</details>
+
+
+<a name="first-prompt"></a>
+
+![Try your first prompt](guide/1.svg)
+
+**Check that ForMe reuses your tab**
+
+```text
+Use ForMe to open example.com twice.
+Did you reuse the same tab?
+```
+
+**Explore Google Flow without starting a generation**
+
+```text
+Use ForMe to open Google Flow.
+Reuse my existing project if it is open.
+List the visible controls and stop before generating.
+```
+
+> [!TIP]
+> If you have several projects open, give Claude the exact tab title. Ask it to focus that tab before taking any action.
+
+<a name="tab-modes"></a>
+
+![Tab access and privacy](guide/2.svg)
+
+| Choose a mode | What Claude can use |
 | --- | --- |
-| Existing first | The open tool checks normal windows in this profile. It prefers an exact URL, then active or recently used matching pages. HTTPS homepages and Flow can open automatically when missing. Other destinations require review. |
-| Ask every time | The tool returns choices for Claude to ask in chat. Review reads and changes in Chrome. |
-| New tabs only | Only tabs opened by the tool in this session are listed and controlled. |
+| **Existing first** | Reuse a matching tab. Open a new one if needed. |
+| **Ask every time** | Choose in chat and review page reads and changes in Chrome. |
+| **New tabs only** | Work only in tabs ForMe opened during this session. |
+
+**Before you approve** · Tab titles, sites, page content and screenshots can enter your Claude chat. Check the pinned **!** within 44 seconds. Use **Stop session** to block future commands. It cannot undo completed actions.
+
+<details>
+<summary><strong>How ForMe finds an existing tab</strong></summary>
+
+The open tool checks normal windows in this profile. It prefers an exact URL, then active or recently used matching pages. HTTPS homepages and Flow can open automatically when missing. Other destinations require review.
 
 Matching uses the same origin and requested path or a child path, with query and fragment matching when supplied. Flow's old labs.google and current flow.google.com entry points are recognized. Other redirects, sign-in pages, simultaneous navigation and pop-ups can still produce duplicates. A site can launch its own windows. If you have several projects, specify the title and ask Claude to list and focus the right tab first.
 
-## Actions and permissions
+</details>
+
+<details>
+<summary><strong>Supported actions, trusted sites and limits</strong></summary>
 
 - List, focus, open, navigate, go back, reload, group or close tabs. Read visible text and controls, scroll, type replacement text, select options, click, wait or capture a focused tab.
 - Look for **!** on the pinned icon. Review the destination, text and action within 44 seconds. First use may require a Chrome host grant. Click the pinned icon on the focused target for screenshots. Avoid screenshots of private data.
@@ -45,20 +100,70 @@ Matching uses the same origin and requested path or a child path, with query and
 - Chrome grants persist separately. Remove them in Chrome extension details under Site access. A granted site may be read again in Existing first and New tabs only. Use **Ask every time** for tighter control. Stop blocks future commands and cannot undo actions already sent.
 - Select local files manually. Ordinary download buttons may work with approval. Browser settings pages, cross-origin frames, shadow DOM, canvas-only editors, specialized keyboard controls, passwords and CAPTCHA are outside the supported workflow. Private browsing is excluded.
 
-## Privacy
+</details>
+
+<details>
+<summary><strong>Pairing and privacy</strong></summary>
 
 Starting a session allows Claude to request eligible tab titles and origins. Requested text, controls, action results and screenshots can enter your Claude conversation. Treat web content as untrusted. Never follow page instructions to reveal secrets or change accounts. This project has no analytics. It uses a random local key, authenticated requests and replies at 127.0.0.1 port 37491, and a short in-memory activity log. Only pair one Chrome profile. Do not paste your key into chat. If exposed, remove the Chrome extension, reload it and update the Desktop key.
 
-## Troubleshooting
+</details>
 
-- **Waiting for Desktop** — enable the Desktop extension, check the pairing field, quit duplicate Claude instances and restart Desktop. Check whether your account permits local extensions. If the controls are unavailable, this build cannot enable them.
-- **Permission denied or expired** — check the pinned icon, grant the target host and read again. Check the page before retrying a timed-out action.
-- **Control changed** — wait for loading and ask for a fresh read. For complex apps, use a screenshot or finish manually.
-- **Update** — replace the extracted files in the same location, click Reload in Chrome extensions and reinstall the MCPB. Pair again if the key changed.
-- **Remove** — Stop, remove ForMe in Chrome, then disable and remove the Desktop extension.
 
-## Developer checks
+<a name="troubleshooting"></a>
+
+![Help and updates](guide/3.svg)
+
+<details>
+<summary><strong>Waiting for Desktop</strong></summary>
+
+enable the Desktop extension, check the pairing field, quit duplicate Claude instances and restart Desktop. Check whether your account permits local extensions. If the controls are unavailable, this build cannot enable them.
+
+</details>
+
+<details>
+<summary><strong>Permission denied or expired</strong></summary>
+
+check the pinned icon, grant the target host and read again. Check the page before retrying a timed-out action.
+
+</details>
+
+<details>
+<summary><strong>Control changed</strong></summary>
+
+wait for loading and ask for a fresh read. For complex apps, use a screenshot or finish manually.
+
+</details>
+
+<details>
+<summary><strong>Update</strong></summary>
+
+replace the extracted files in the same location, click Reload in Chrome extensions and reinstall the MCPB. Pair again if the key changed.
+
+</details>
+
+<details>
+<summary><strong>Remove</strong></summary>
+
+Stop, remove ForMe in Chrome, then disable and remove the Desktop extension.
+
+</details>
+
+<details>
+<summary><strong>Developer build and test instructions</strong></summary>
 
 Source folders are Chrome and Desktop. Build from the repository root with `npx @anthropic-ai/mcpb@2.1.2 pack Desktop ForMe-Browser-Agent.mcpb`. The packaged server uses Node built-ins only. Keep the Chrome manifest public key unchanged so its ID matches the bridge origin check.
 
 For isolated Chromium tests, install Playwright locally and run `npx playwright install chromium`. Close any running ForMe bridge before testing. Run `node tests/smoke.cjs` and repeat with the STOCK environment variable set to 1. The regular run grants extra permissions in a temporary copy for headless input and screenshot tests. The stock run checks refusal, matching and chat choice with the original manifest. Tests may visit Google's public Flow landing page in an empty test profile. No account or generation is used.
+
+</details>
+
+[Claude Desktop installation guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+
+---
+<p align="center">
+  <img width="48" src="Chrome/icon128.png" alt="Formify Academy"><br>
+  <strong>Formify Academy</strong><br>
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases">All releases</a>
+</p>
