@@ -1,0 +1,38 @@
+{
+  "manifest_version": "0.3",
+  "name": "forme-browser-agent",
+  "display_name": "ForMe Browser Agent",
+  "version": "0.1.0",
+  "description": "Use Chrome tabs with local approval. Open the ForMe panel in Chrome before calling browser.",
+  "author": {
+    "name": "ForMe by Academy"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.cjs"
+      ],
+      "env": {
+        "FORME_KEY": "${user_config.pairing}"
+      }
+    }
+  },
+  "user_config": {
+    "pairing": {
+      "type": "string",
+      "title": "Chrome pairing key",
+      "description": "Click Copy pairing key in ForMe for Chrome. Paste here only.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "tools": [
+    {
+      "name": "browser",
+      "description": "Read and operate Chrome tabs with approval."
+    }
+  ]
+}
