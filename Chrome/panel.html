@@ -12,8 +12,10 @@
         ForMe <strong>Browser Agent</strong><small>FORMIFY ACADEMY</small>
       </div>
     </header>
-    <aside>Created by <strong>Muhammad Shahbaz Khan</strong><br />
-      Built for Formify Academy and its students</aside>
+    <aside>
+      Created by <strong>Muhammad Shahbaz Khan</strong><br />
+      Built for Formify Academy and its students
+    </aside>
     <main>
       <div id="state">Loading…</div>
       <section id="review" hidden>
@@ -34,6 +36,15 @@
       <button id="toggle" disabled>Start</button>
       <details>
         <summary>Automation settings</summary>
+        <label class="check"
+          ><input id="flow" type="checkbox" /> Auto-send Google Flow
+          prompts</label
+        >
+        <p>
+          Only on flow.google.com projects in Existing first or New tabs only.
+          ForMe can submit the prompt it just typed. This may use Flow credits.
+          Check the selected mode and output count first.
+        </p>
         <label class="check"
           ><input type="checkbox" id="auto" />Reconnect when Chrome
           starts</label
@@ -60,6 +71,9 @@
         <pre id="log"></pre>
       </details>
       <div id="error"></div>
+      <button class="light" id="practice">
+        Open practice tab · no credits
+      </button>
     </main>
     <script src="panel.js"></script>
   </body>

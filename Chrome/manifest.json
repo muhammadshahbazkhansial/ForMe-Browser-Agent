@@ -8,7 +8,7 @@
   },
   "name": "ForMe Browser Agent",
   "author": "Muhammad Shahbaz Khan",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1lg2kPNFJELy6uxt+4a+uEoBSWat/LnupI3ZXpHEZgY5Y3e34IEAin3cpEkb0rGTahPncnTfE+Zjgxc7Fuy4+DsDNjgfH2kF1N7XZ99YGUhfrw/Xd8ycg0VWlc4TskfWotesHkAqtJ7UWyZJ+EWri/9nlKVFNIfLQ3p75E8vK0/rdbC6rextnp3qvQNlFszmwK85/S6AC1EBsCKRNlSTqL31WyRl4hEfBKiW0HP+HzeT4OPcX4fkOGUOBkWMQ1p/F9CVzBVmuOUqWKuWbcUhIBWx8FkEaHVyTFkXAkHSosAhoab/REDrF1HXEczwGOwSbYAvL3MW7pRq7Yiqyz1gBQIDAQAB",
   "description": "Connect selected tabs in this profile to Claude Desktop. Review actions before they run.",
   "permissions": [

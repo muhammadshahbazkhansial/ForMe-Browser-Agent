@@ -1,4 +1,4 @@
-[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip)
+[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip)
 
 <p align="center">
   <a href="START-HERE.md#setup"><img width="188" src="guide/ur.svg" alt="Roman Urdu guide"></a>
@@ -48,6 +48,13 @@ ForMe icon kholein. **Existing first** rehne dein. **Start session** dabayein. C
 <a name="prompt"></a>
 
 ![Pehla prompt](guide/5.svg)
+
+### Google Flow auto-send
+
+- Chrome folder ki files update karke ForMe reload karein. Desktop connector dobara install karna zaroori nahi.
+- Session start karein. **Existing first → Automation settings → Auto-send Google Flow prompts** ON karein.
+- **Open practice tab** dabayein. Claude ko bolein “ForMe Practice mein pink lotus prompt likho aur Start generation ek baar dabao.” **Queued locally** ka matlab sirf local test pass hua. Practice tab band kar dein.
+- Asli Flow project mein model, output count aur credits check karein. Auto-send ON ho to ForMe apna abhi likha hua prompt bina doosri approval ke bhej sakta hai. Is se credits lag sakte hain. Claude ki permission alag hai. Live generation verify nahi hui.
 
 **Same tab check karein**
 
@@ -107,6 +114,6 @@ Tab titles, page ka text aur screenshots Claude ki chat mein ja sakte hain. Oran
 <p align="center">
   <img width="48" src="Chrome/icon128.png" alt="Formify Academy"><br>
   <strong>Formify Academy</strong><br>
-  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
   <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases">All releases</a>
 </p>

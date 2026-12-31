@@ -9,6 +9,7 @@ let running = false,
   loop = false,
   epoch = 0,
   request;
+let flow = false;
 let auto = false,
   sites = [];
 const created = new Set(),
@@ -25,7 +26,8 @@ const ready = (async () => {
     await local.set({ key });
   }
   const prefs = await session.get(["running", "mode", "created"]);
-  const settings = await local.get(["auto", "sites", "mode"]);
+  const settings = await local.get(["auto", "sites", "mode", "flow"]);
+  flow = settings.flow === true;
   auto = !!settings.auto;
   sites = settings.sites || [];
   mode = prefs.mode || settings.mode || "smart";
@@ -107,6 +109,7 @@ function review(job, details, origin) {
       chrome.action.openPopup?.().catch(() => {});
   });
 }
+const practice = chrome.runtime.getURL("practice.html");
 const eligible = (t) =>
   !t.incognito &&
   /^https?:/.test(t.url) &&
@@ -126,6 +129,26 @@ async function run(job) {
   if (k === "wait") {
     await sleep(Math.max(0, Math.min(a.amount || 1000, 5000)));
     return { ok: true };
+  }
+  const practiceTab = (await chrome.tabs.query({ url: practice })).find(
+    (t) => t.url === practice && !t.incognito,
+  );
+  if (practiceTab) {
+    if (k === "list")
+      return {
+        mode: "practice",
+        tabs: [
+          {
+            id: practiceTab.id,
+            title: "ForMe Practice",
+            active: practiceTab.active,
+          },
+        ],
+      };
+    check(
+      id === practiceTab.id && ["read", "type", "click", "focus"].includes(k),
+      "Practice is open. Only the practice tab is available.",
+    );
   }
   if (k === "list")
     return {
@@ -221,21 +244,49 @@ async function run(job) {
   }
   check(Number.isInteger(id), "Specify tab ID");
   const t = await chrome.tabs.get(id);
-  check(eligible(t), "Tab outside current mode");
+  const demo = t.url === practice && id === practiceTab?.id;
+  check(demo || eligible(t), "Tab outside current mode");
   if (
     k === "navigate" &&
     mode === "smart" &&
     web(a.url).origin !== web(t.url).origin
   )
     return run({ ...job, args: { action: "open", url: a.url } });
-  const u = web(t.url),
+  const u = demo ? new URL(t.url) : web(t.url),
     origin = u.protocol + "//" + u.hostname + "/*";
-  const script = async (preview) => {
+  const isFlow =
+    demo ||
+    (u.origin === "https://flow.google.com" &&
+      u.pathname.startsWith("/project/"));
+  const script = async (preview, autoFlow = false) => {
     active();
+    if (demo)
+      return chrome.runtime.sendMessage({
+        practiceId: id,
+        args: {
+          ...a,
+          mode,
+          expected: practice,
+          preview,
+          isFlow,
+          autoFlow,
+          sessionId: epoch,
+        },
+      });
     const [r] = await chrome.scripting.executeScript({
       target: { tabId: id },
       func: page,
-      args: [{ ...a, mode, expected: t.url, preview }],
+      args: [
+        {
+          ...a,
+          mode,
+          expected: t.url,
+          preview,
+          isFlow,
+          autoFlow,
+          sessionId: epoch,
+        },
+      ],
     });
     check(r.result, "Page changed or control unavailable. Read again.");
     return r.result;
@@ -256,12 +307,27 @@ async function run(job) {
     "screenshot",
   ].includes(k);
   const granted =
-    needs && (await chrome.permissions.contains({ origins: [origin] }));
+    demo ||
+    (needs && (await chrome.permissions.contains({ origins: [origin] })));
   if (["read", "scroll"].includes(k) && granted && mode !== "ask")
     return script(false);
   let detail = { action: k, tab: id, site: u.origin, title: t.title };
   if (["click", "type", "select"].includes(k))
     Object.assign(detail, await script(true), { text: a.text });
+  if (
+    isFlow &&
+    granted &&
+    mode !== "ask" &&
+    flow &&
+    !t.pendingUrl &&
+    detail.flowAction
+  ) {
+    if (!t.active) {
+      active();
+      await chrome.tabs.update(id, { active: true });
+    }
+    return script(false, true);
+  }
   if (granted && mode !== "ask" && sites.includes(u.origin)) {
     const safeClick =
       k === "click" &&
@@ -352,7 +418,15 @@ async function connect() {
       if (!j.id) continue;
       let result;
       try {
-        result = await run(j);
+        const heartbeat = setInterval(
+          () => chrome.runtime.getPlatformInfo().catch(() => {}),
+          12000,
+        );
+        try {
+          result = await run(j);
+        } finally {
+          clearInterval(heartbeat);
+        }
       } catch (e) {
         result = { error: e.message };
       }
@@ -391,7 +465,13 @@ chrome.runtime.onMessage.addListener((m, s, respond) => {
       sites = [...new Set([...sites, m.trust])];
       await local.set({ sites });
     }
+    if (typeof m.flow === "boolean") {
+      flow = m.flow;
+      await local.set({ flow });
+    }
     if (m.forget) {
+      flow = false;
+      await local.set({ flow });
       sites = [];
       await local.set({ sites });
     }
@@ -418,6 +498,7 @@ chrome.runtime.onMessage.addListener((m, s, respond) => {
     }
     if (pending && m.id === pending.id) pending.done(m.allow === true);
     respond({
+      flow,
       auto,
       sites,
       running,

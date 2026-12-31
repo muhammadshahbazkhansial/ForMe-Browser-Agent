@@ -113,6 +113,50 @@ async function main() {
   assert.equal((await act("open", { url: url + "/other" })).tab, other.tab);
   assert.ok((await act("close", { tab: other.tab }, "allow")).ok);
 
+  if (!process.env.STOCK) {
+    await ctx.route("https://flow.google.com/**", (r) =>
+      r.fulfill({
+        contentType: "text/html",
+        body: `<title>Local test editor</title><div role="textbox" contenteditable="true" aria-label="What do you want to create?"></div><button aria-label="Start generation" onpointerdown="this.dataset.ready=1" onclick="if(this.dataset.ready && document.querySelector('div').innerText==='lotus')document.querySelector('p').innerText='Queued'">Go</button><p>Idle</p>`,
+      }),
+    );
+    const demo = await ctx.newPage();
+    await demo.goto("https://flow.google.com/project/fixture");
+    const fid = (await act("list")).tabs.find(
+      (t) => t.title === "Local test editor",
+    ).id;
+    await act("focus", { tab: fid });
+    const field = { tab: fid, ref: 0 },
+      btn = { tab: fid, ref: 1 };
+    await act("read", { tab: fid });
+    assert.ok((await act("type", { ...field, text: "lotus" }, "deny")).error);
+    await panel.locator("summary").first().click();
+    await panel.check("#flow");
+    await delay(550);
+    await act("focus", { tab: fid });
+    assert.ok((await act("click", btn)).error);
+    assert.equal(
+      (await act("type", { ...field, text: "lotus" })).performed,
+      "type",
+    );
+    await act("read", { tab: fid });
+    assert.match((await act("click", btn)).status, /progress/);
+    assert.ok((await act("click", btn)).error);
+    assert.equal(await demo.textContent("p"), "Queued");
+    await demo.close();
+    console.log("Flow fixture PASS");
+    await panel.click("#practice")
+    await delay(500)
+    const practice=await act("list")
+    assert.equal(practice.mode,"practice")
+    const tid=practice.tabs[0].id
+    await act("read",{tab:tid})
+    assert.equal((await act("type",{tab:tid,ref:0,text:"pink lotus"})).performed,"type")
+    await act("read",{tab:tid})
+    assert.match((await act("click",{tab:tid,ref:1})).status,/progress/)
+    await ctx.pages().find(p=>p.url().endsWith("/practice.html")).close()
+    console.log("Practice PASS")
+  }
   await ctx.route("https://labs.google/**", (r) =>
     r.fulfill({
       contentType: "text/html",
@@ -133,13 +177,13 @@ async function main() {
   await delay(700);
   const fresh = await act("open", { url: flow });
   assert.equal(fresh.reused, false);
-  for(let i=0;i<40;i++){
-    await delay(350)
-    const settled=await sw.evaluate(async id=>{
-      const t=await chrome.tabs.get(id)
-      return !t.pendingUrl && t.status==='complete'
-    },fresh.tab)
-    if(settled)break
+  for (let i = 0; i < 40; i++) {
+    await delay(350);
+    const settled = await sw.evaluate(async (id) => {
+      const t = await chrome.tabs.get(id);
+      return !t.pendingUrl && t.status === "complete";
+    }, fresh.tab);
+    if (settled) break;
   }
   assert.equal((await act("open", { url: flow })).tab, fresh.tab);
   assert.ok((await act("close", { tab: fresh.tab }, "allow")).ok);

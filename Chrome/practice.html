@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ForMe Practice</title>
+    <link rel="stylesheet" href="panel.css" />
+    <style>
+      body {
+        width: min(610px, 95vw);
+        margin: 8vh auto;
+      }
+      main {
+        background: white;
+        padding: 30px;
+      }
+      textarea {
+        width: 100%;
+        padding: 14px;
+        font: 17px Segoe UI;
+        box-sizing: border-box;
+        border-radius: 10px;
+        margin: 14px 0;
+      }
+      output {
+        display: block;
+        margin-top: 20px;
+        font-size: 17px;
+        color: #086857;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <header><img src="icon128.png" width="48" alt="" />ForMe Practice</header>
+    <main>
+      <h1>Test a prompt</h1>
+      <p>
+        Local simulation only. No image generation or credits. Close this tab to
+        resume normal browsing with ForMe.
+      </p>
+      <textarea aria-label="What do you want to create?" rows="5"></textarea
+      ><button aria-label="Start generation">Start generation</button
+      ><output>Ready</output>
+    </main>
+    <script src="page.js"></script>
+    <script src="practice.js"></script>
+  </body>
+</html>

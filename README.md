@@ -1,4 +1,4 @@
-[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip)
+[![ForMe Browser Agent by Formify Academy — Download viewer ZIP for Windows](download.png)](https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip)
 
 <p align="center">
   <a href="START-HERE.md#setup"><img width="188" src="guide/ur.svg" alt="Roman Urdu guide"></a>
@@ -12,7 +12,7 @@
 </p>
 
 > [!NOTE]
-> **Windows preview** · Use Chrome with Claude Desktop and local MCP tools enabled. No paid API key, hosting or separate Node installation is needed. Web chat is unsupported. Free account compatibility and live video generation are unverified. Claude limits and site credits still apply.
+> **Windows preview** · Use Chrome with Claude Desktop and local MCP tools enabled. No paid API key, hosting or separate Node installation is needed. Web chat is unsupported. Account availability varies. Live generation is unverified. Claude limits and site credits still apply.
 
 <a name="one-time-setup"></a>
 
@@ -51,6 +51,15 @@ Choose **Existing first** in Chrome and press **Start session**. When you see **
 <a name="first-prompt"></a>
 
 ![Try your first prompt](guide/1.svg)
+
+### Google Flow auto-send · optional
+
+- Replace the files in your existing Chrome folder, reload ForMe in Chrome and start a session. Keep Desktop connector 0.1.1.
+- Choose **Existing first → Automation settings → Auto-send Google Flow prompts**. Allow the site if Chrome asks. This persists until switched off. Claude may still ask for tool access.
+- Click **Open practice tab**. Ask Claude to type a prompt in ForMe Practice and click Start generation once. Check for **Queued locally**. Close the practice tab to restore normal access.
+- On flow.google.com check the model, output count and credit cost. Ask Claude to use ForMe to type, read again and click Start generation once. Auto-send requires the same fresh draft within two minutes. Real submissions may consume credits. Verify the result before retrying.
+
+Local practice passed on one Claude Free account. Live generation remains unverified.
 
 **Check that ForMe reuses your tab**
 
@@ -164,6 +173,6 @@ For isolated Chromium tests, install Playwright locally and run `npx playwright 
 <p align="center">
   <img width="48" src="Chrome/icon128.png" alt="Formify Academy"><br>
   <strong>Formify Academy</strong><br>
-  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.1/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
+  <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases/download/v0.1.2/ForMe-Browser-Agent.zip">Download ZIP</a> &nbsp; · &nbsp;
   <a href="https://github.com/muhammadshahbazkhansial/ForMe-Browser-Agent/releases">All releases</a>
 </p>

@@ -19,6 +19,7 @@ async function refresh(msg = {}) {
   state = s;
   el("state").textContent = s.status;
   el("state").className = s.status === "Connected" ? "live" : "";
+  if (!el("flow").disabled) el("flow").checked = s.flow;
   el("auto").checked = s.auto;
   el("sites").textContent = s.sites.join("\n") || "No trusted sites";
   if (first || s.running) el("mode").value = s.mode;
@@ -61,6 +62,23 @@ el("copy").onclick = async () => {
   );
   el("copy").textContent = "Copied • keep private";
 };
+el("flow").onchange = async () => {
+  const box = el("flow");
+  box.disabled = true;
+  try {
+    const enabled =
+      box.checked &&
+      (await chrome.permissions.request({
+        origins: ["https://flow.google.com/*"],
+      }));
+    await refresh({ flow: enabled });
+    box.checked = enabled;
+  } catch (e) {
+    el("error").textContent = e.message;
+  } finally {
+    box.disabled = false;
+  }
+};
 el("auto").onchange = () =>
   refresh({ auto: el("auto").checked, mode: el("mode").value });
 el("forget").onclick = () => refresh({ forget: true });
@@ -84,3 +102,10 @@ el("trust").onclick = async () => {
 };
 refresh();
 setInterval(() => refresh(), 500);
+
+el("practice").onclick = async () => {
+  const url = chrome.runtime.getURL("practice.html");
+  const old = (await chrome.tabs.query({ url }))[0];
+  if (old) await chrome.tabs.update(old.id, { active: true });
+  else await chrome.tabs.create({ url });
+};
